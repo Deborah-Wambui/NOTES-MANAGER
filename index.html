@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes Manager</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="note-icon">📝</i> Notes Manager</h1>
+            <div class="stats">
+                <span id="noteCount">0 notes</span>
+                <span id="storageStatus">LocalStorage Active</span>
+            </div>
+        </header>
+
+        <main>
+            <section class="input-section">
+                <div class="input-card">
+                    <h2>Create New Note</h2>
+                    <div class="form-group">
+                        <input type="text" id="noteTitle" placeholder="Note title...">
+                    </div>
+                    <div class="form-group">
+                        <textarea id="noteContent" placeholder="Type your note here..." rows="5"></textarea>
+                        <div class="char-count">
+                            <span id="charCounter">0</span> characters
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button id="clearBtn" class="btn btn-secondary">
+                            <span class="btn-icon">🗑️</span> Clear
+                        </button>
+                        <button id="addBtn" class="btn btn-primary">
+                            <span class="btn-icon">➕</span> Add Note
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="notes-section">
+                <div class="section-header">
+                    <h2>Your Notes</h2>
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Search notes...">
+                        <span class="search-icon">🔍</span>
+                    </div>
+                </div>
+
+                <div id="notesContainer" class="notes-grid">
+                    <!-- Notes will appear here -->
+                </div>
+
+                <div id="emptyState" class="empty-state">
+                    <div class="empty-icon">📄</div>
+                    <h3>No notes yet</h3>
+                    <p>Start by adding your first note above</p>
+                    <button id="demoBtn" class="btn btn-outline">
+                        Add Demo Notes
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="footer-content">
+                <p><span class="footer-icon">💾</span> All notes are automatically saved to localStorage</p>
+                <div class="footer-actions">
+                    <button id="exportBtn" class="btn btn-small">
+                        Export Notes
+                    </button>
+                    <button id="importBtn" class="btn btn-small">
+                        Import Notes
+                    </button>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+
+    <script type="module" src="storage.js"></script>
+    <script type="module" src="dom.js"></script>
+    <script type="module" src="notesManager.js"></script>
+</body>
+</html>
